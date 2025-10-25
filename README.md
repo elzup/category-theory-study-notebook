@@ -43,22 +43,87 @@
 ## 📓 Notebook / コード構成
 
 ```
-category-theory/
+category-theory-study-notebook/
 ├── notebooks/
-│   ├── week1_category.ipynb
+│   ├── week1_category.ipynb        # TypeScript 実装・実行例
 │   ├── week2_functor.ipynb
 │   └── ...
 ├── haskell/
+│   ├── Category.hs                 # 完成版実装
+│   ├── week1_category_challenge.hs # バグ修正チャレンジ（理論説明付き）
 │   ├── Functor.hs
-│   ├── Monad.hs
 │   └── ...
 ├── typescript/
+│   ├── category.ts
 │   ├── functor.ts
-│   ├── monad.ts
 │   └── ...
-└── docs/
-    └── schedule.md
+├── tests/
+│   ├── category_test.hs            # QuickCheck による法則テスト
+│   ├── category_test.ts            # Deno による法則テスト
+│   └── ...
+└── README.md
 ```
+
+---
+
+## 🎓 学習の進め方
+
+### 1️⃣ TypeScript で動かす（Notebook）
+
+各週の Notebook（`notebooks/weekN_*.ipynb`）で TypeScript コードを実行しながら理解を深める。
+
+- 実装例を実行する
+- 図式（Mermaid）で可視化する
+- 法則を確認する
+
+### 2️⃣ Haskell でバグ修正チャレンジ
+
+`haskell/weekN_*_challenge.hs` には意図的にバグが含まれている。
+
+**手順：**
+
+1. ファイルを読む（理論説明とヒントが書いてある）
+2. バグを見つける
+3. 修正する
+4. コンパイルして確認する
+
+```bash
+# コンパイル
+ghc haskell/week1_category_challenge.hs
+
+# 実行
+./haskell/week1_category_challenge
+```
+
+### 3️⃣ 法則テストを実行
+
+実装が圏論の法則を満たしているか確認する。
+
+**TypeScript (Deno):**
+
+```bash
+deno test tests/category_test.ts
+```
+
+**Haskell (QuickCheck):**
+
+```bash
+# QuickCheck をインストール（初回のみ）
+cabal install --lib QuickCheck
+
+# テスト実行
+runhaskell tests/category_test.hs
+```
+
+---
+
+## 🧪 テスト実行コマンドまとめ
+
+| 言語       | コマンド                                  | 目的                           |
+| ---------- | ----------------------------------------- | ------------------------------ |
+| TypeScript | `deno test tests/category_test.ts`        | 法則の property-based テスト   |
+| Haskell    | `runhaskell tests/category_test.hs`       | QuickCheck による法則検証      |
+| Haskell    | `ghc haskell/week1_category_challenge.hs` | バグ修正チャレンジのコンパイル |
 
 ---
 
@@ -66,13 +131,18 @@ category-theory/
 
 * **Notebook 中心の進行**：
 
-  * 各コマごとに Jupyter Notebook で演習コードとメモを残す。
-  * 検証・可視化（Mermaid, Matplotlib 等）も含む。
+  * 各コマごとに Jupyter Notebook で TypeScript の演習コードを実行。
+  * 検証・可視化（Mermaid 等）も含む。
+
+* **Haskell はバグ修正チャレンジ形式**：
+
+  * `haskell/weekN_*_challenge.hs` に理論説明とバグ入りコードを配置。
+  * 学習者がバグを見つけて修正する形式。
 
 * **最終成果物**：
 
-  * `.hs` と `.ts` ファイルにそれぞれ完成コードをまとめる。
-  * 学習ログと対応した commit メッセージで履歴管理。
+  * `.hs` と `.ts` ファイルにそれぞれ完成コードをまとめる（`haskell/*.hs`, `typescript/*.ts`）。
+  * 法則テストで正しさを検証（`tests/*_test.{hs,ts}`）。
 
 * **Agent タスク**：
 
