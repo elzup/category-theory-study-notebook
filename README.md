@@ -45,22 +45,29 @@
 ```
 category-theory-study-notebook/
 ├── notebooks/
-│   ├── week1_category.ipynb        # TypeScript 実装・実行例
-│   ├── week2_functor.ipynb
+│   ├── chap1_category_typescript.ipynb  # TypeScript バグ修正チャレンジ
+│   ├── chap1_category_haskell.ipynb     # Haskell バグ修正チャレンジ
+│   ├── chap2_functor_typescript.ipynb
+│   ├── chap2_functor_haskell.ipynb
 │   └── ...
 ├── haskell/
-│   ├── Category.hs                 # 完成版実装
-│   ├── week1_category_challenge.hs # バグ修正チャレンジ（理論説明付き）
+│   ├── Category.hs                      # 完成版実装
+│   ├── chap1_category_challenge.hs      # バグ修正チャレンジ（理論説明付き）
 │   ├── Functor.hs
 │   └── ...
 ├── typescript/
-│   ├── category.ts
+│   ├── category.ts                      # 完成版実装
+│   ├── category_challenge.ts            # バグ修正チャレンジ
 │   ├── functor.ts
 │   └── ...
 ├── tests/
-│   ├── category_test.hs            # QuickCheck による法則テスト
-│   ├── category_test.ts            # Deno による法則テスト
+│   ├── chap1_category_test.hs           # QuickCheck による法則テスト
+│   ├── chap1_category_test.ts           # Deno による法則テスト
 │   └── ...
+├── .envrc                               # 環境変数（CHAPTER_ID）
+├── test-ts.sh                           # TypeScript テストスクリプト
+├── test-hs.sh                           # Haskell テストスクリプト
+├── test-all.sh                          # 全テストスクリプト
 └── README.md
 ```
 
@@ -68,87 +75,139 @@ category-theory-study-notebook/
 
 ## 🎓 学習の進め方
 
-### 1️⃣ TypeScript で動かす（Notebook）
+### 0️⃣ 環境設定
 
-各週の Notebook（`notebooks/weekN_*.ipynb`）で TypeScript コードを実行しながら理解を深める。
-
-- 実装例を実行する
-- 図式（Mermaid）で可視化する
-- 法則を確認する
-
-### 2️⃣ Haskell でバグ修正チャレンジ
-
-`haskell/weekN_*_challenge.hs` には意図的にバグが含まれている。
-
-**手順：**
-
-1. ファイルを読む（理論説明とヒントが書いてある）
-2. バグを見つける
-3. 修正する
-4. コンパイルして確認する
+`.envrc` で現在学習中のチャプターを設定：
 
 ```bash
-# コンパイル
-ghc haskell/week1_category_challenge.hs
+# .envrc を編集
+export CHAPTER_ID="chap1_category"
 
-# 実行
-./haskell/week1_category_challenge
+# 環境変数を読み込む
+source .envrc
+
+# または direnv を使う場合
+direnv allow
 ```
 
-### 3️⃣ 法則テストを実行
+### 1️⃣ バグ修正チャレンジ（Notebook）
 
-実装が圏論の法則を満たしているか確認する。
+各チャプターの Notebook で TypeScript/Haskell のバグを修正：
 
-**TypeScript (Deno):**
+- `notebooks/chap1_category_typescript.ipynb` - TypeScript（5つのバグ）
+- `notebooks/chap1_category_haskell.ipynb` - Haskell（6つのバグ）
+
+**特徴：**
+- 虫食い問題（型穴 `_` を埋める）
+- 理論説明とヒント付き
+- 図式（Mermaid）で可視化
+
+### 2️⃣ チャレンジコードを修正
+
+バグ入りコードファイルを直接修正：
 
 ```bash
-deno test tests/category_test.ts
+# TypeScript
+code typescript/category_challenge.ts
+
+# Haskell
+code haskell/chap1_category_challenge.hs
+ghc haskell/chap1_category_challenge.hs  # コンパイルで確認
+./haskell/chap1_category_challenge       # 実行
 ```
 
-**Haskell (QuickCheck):**
+### 3️⃣ テストを実行
+
+**簡単な方法（テストスクリプトを使用）：**
 
 ```bash
-# QuickCheck をインストール（初回のみ）
-cabal install --lib QuickCheck
+# TypeScript テスト
+./test-ts.sh
 
-# テスト実行
-runhaskell tests/category_test.hs
+# Haskell テスト
+./test-hs.sh
+
+# 両方実行
+./test-all.sh
+```
+
+**直接実行する場合：**
+
+```bash
+# TypeScript
+deno test tests/${CHAPTER_ID}_test.ts
+
+# Haskell
+runhaskell tests/${CHAPTER_ID}_test.hs
 ```
 
 ---
 
 ## 🧪 テスト実行コマンドまとめ
 
-| 言語       | コマンド                                  | 目的                           |
-| ---------- | ----------------------------------------- | ------------------------------ |
-| TypeScript | `deno test tests/category_test.ts`        | 法則の property-based テスト   |
-| Haskell    | `runhaskell tests/category_test.hs`       | QuickCheck による法則検証      |
-| Haskell    | `ghc haskell/week1_category_challenge.hs` | バグ修正チャレンジのコンパイル |
+| 方法                  | コマンド                                | 説明                                          |
+| --------------------- | --------------------------------------- | --------------------------------------------- |
+| **推奨**              | `./test-all.sh`                         | TypeScript + Haskell を両方実行               |
+| TypeScript スクリプト | `./test-ts.sh`                          | `.envrc` の `CHAPTER_ID` を使用               |
+| Haskell スクリプト    | `./test-hs.sh`                          | `.envrc` の `CHAPTER_ID` を使用               |
+| TypeScript 直接       | `deno test tests/chap1_category_test.ts` | 直接ファイルを指定                            |
+| Haskell 直接          | `runhaskell tests/chap1_category_test.hs` | 直接ファイルを指定                            |
+| Haskell コンパイル    | `ghc haskell/chap1_category_challenge.hs` | チャレンジコードのコンパイル確認              |
+
+### 初回セットアップ
+
+```bash
+# QuickCheck をインストール（Haskell テスト用、初回のみ）
+cabal install --lib QuickCheck
+
+# テストスクリプトに実行権限を付与（初回のみ）
+chmod +x test-ts.sh test-hs.sh test-all.sh
+```
 
 ---
 
 ## 📖 Agentへの引き継ぎ情報
 
-* **Notebook 中心の進行**：
+### ファイル命名規則
 
-  * 各コマごとに Jupyter Notebook で TypeScript の演習コードを実行。
-  * 検証・可視化（Mermaid 等）も含む。
+- **Notebook**: `notebooks/chapN_{topic}_{typescript|haskell}.ipynb`
+- **チャレンジコード**: `{typescript|haskell}/chapN_{topic}_challenge.{ts|hs}`
+- **完成版コード**: `{typescript|haskell}/{Topic}.{ts|hs}`
+- **テスト**: `tests/chapN_{topic}_test.{ts|hs}`
 
-* **Haskell はバグ修正チャレンジ形式**：
+### バグ修正チャレンジ形式
 
-  * `haskell/weekN_*_challenge.hs` に理論説明とバグ入りコードを配置。
-  * 学習者がバグを見つけて修正する形式。
+* **TypeScript と Haskell の両方がバグ修正チャレンジ**：
+  * `typescript/chapN_{topic}_challenge.ts` - 5つ程度のバグ
+  * `haskell/chapN_{topic}_challenge.hs` - 6つ程度のバグ
+  * 虫食い問題（型穴 `_`）を含む
+  * ファイル内に理論説明・ヒント・解答例を記載
 
-* **最終成果物**：
+* **Notebook はチャレンジのガイド**：
+  * TypeScript 用と Haskell 用で2つ作成
+  * バグの説明とヒントを段階的に提示
+  * 図式（Mermaid）で可視化
 
-  * `.hs` と `.ts` ファイルにそれぞれ完成コードをまとめる（`haskell/*.hs`, `typescript/*.ts`）。
-  * 法則テストで正しさを検証（`tests/*_test.{hs,ts}`）。
+* **完成版コードは別ファイル**：
+  * `haskell/{Topic}.hs` - 正しい実装
+  * `typescript/{topic}.ts` - 正しい実装
 
-* **Agent タスク**：
+### テスト環境
 
-  * 各週終了時に notebook 内容をレビュー。
-  * `.hs` と `.ts` の差分同期を支援。
-  * 関手・モナド構造の一貫性をチェック。
+* **`.envrc` で CHAPTER_ID を管理**：
+  * 現在学習中のチャプターを `CHAPTER_ID` に設定
+  * テストスクリプトが自動的に該当するテストを実行
+
+* **テストスクリプト**：
+  * `test-ts.sh` - TypeScript テスト実行
+  * `test-hs.sh` - Haskell テスト実行
+  * `test-all.sh` - 両方実行
+
+### Agent タスク
+
+  * 各チャプター終了時に notebook 内容をレビュー。
+  * チャレンジコードのバグが適切な難易度かチェック。
+  * 完成版コードと法則テストの一貫性を確認。
 
 ---
 
