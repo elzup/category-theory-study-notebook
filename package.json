@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "test": "node --test --import tsx chapters/*.test.ts",
-    "test:chap01": "node --test --import tsx chapters/chap01_category.test.ts"
+    "test:chap01": "node --test --import tsx chapters/chap01_category.test.ts",
+    "test:chap02": "node --test --import tsx chapters/chap02_functor.test.ts",
+    "test:chap03": "node --test --import tsx chapters/chap03_applicative.test.ts",
+    "test:chap04": "node --test --import tsx chapters/chap04_monad.test.ts"
   },
   "keywords": [
     "category-theory",
