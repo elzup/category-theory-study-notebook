@@ -1,0 +1,22 @@
+{
+  "name": "category-theory-study-notebook",
+  "version": "1.0.0",
+  "description": "圏論を TypeScript で学ぶノート",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx chapters/${CHAPTER:-chap01_category}.ts",
+    "test": "tsx chapters/${CHAPTER:-chap01_category}.ts"
+  },
+  "keywords": [
+    "category-theory",
+    "typescript",
+    "functional-programming"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.19.23",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}
