@@ -41,8 +41,9 @@ export const none = <A>(): Option<A> => ({ tag: 'None' })
 export const mapOption =
   <A, B>(f: (a: A) => B) =>
   (fa: Option<A>): Option<B> => {
-    // TODO: 実装
-    throw new Error('Not implemented')
+    if (fa.tag === 'Some') return some(f(fa.value))
+    if (fa.tag === 'None') return none()
+    return none()
   }
 
 // ============================================
@@ -52,10 +53,8 @@ export const mapOption =
  */
 export const mapArray =
   <A, B>(f: (a: A) => B) =>
-  (arr: A[]): B[] => {
-    // TODO: 実装
-    throw new Error('Not implemented')
-  }
+  (arr: A[]): B[] =>
+    arr.map(f)
 
 // ============================================
 // テストパート
