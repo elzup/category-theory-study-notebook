@@ -48,9 +48,7 @@
  *
  * 🐛 Bug 1: この実装は恒等射ではありません
  */
-export const id = <A>(x: A): A => {
-  return x + 1; // ← これを修正してください
-};
+export const id = <A>(x: A): A => x
 
 /**
  * 射の合成 (Composition of morphisms)
@@ -59,13 +57,10 @@ export const id = <A>(x: A): A => {
  * 🐛 Bug 2: 型定義が不完全です（型パラメータが足りない）
  * 🐛 Bug 3: 実装で f と g の順序が逆です
  */
-export const compose = <A, B>(
-  // ← 型パラメータを追加してください
-  g: (b: B) => _______, // ← ここを埋めてください
-  f: (a: A) => B
-) => {
-  return (a: A): _______ => f(g(a)); // ← 戻り値の型と実装を修正してください
-};
+
+export const compose = <A, B, C>(g: (b: B) => C, f: (a: A) => B) => {
+  return (a: A): C => g(f(a))
+}
 
 /**
  * パイプライン演算子 (左から右へ)
@@ -74,23 +69,23 @@ export const compose = <A, B>(
  * 🐛 Bug 4: この実装は compose と同じですが、pipe は逆順であるべきです
  */
 export const pipe = <A, B, C>(f: (a: A) => B, g: (b: B) => C) => {
-  return (a: A): C => g(f(a)); // ← 本当にこれで正しい？
-};
+  return (a: A): C => g(f(a)) // ← 本当にこれで正しい？
+}
 
 // 実装例: 具体的な射
 
-export const double = (x: number): number => x * 2;
+export const double = (x: number): number => x * 2
 
-export const increment = (x: number): number => x + 1;
+export const increment = (x: number): number => x + 1
 
-export const triple = (x: number): number => x * 3;
+export const triple = (x: number): number => x * 3
 
 /**
  * 合成の例
  *
  * 🐛 Bug 5: "double then increment" なのに順序が逆です
  */
-export const doubleThenIncrement = compose(double, increment); // ← これを修正してください
+export const doubleThenIncrement = compose(increment, double)
 
 /**
  * 圏の法則を確認するための関数
@@ -100,46 +95,46 @@ export const doubleThenIncrement = compose(double, increment); // ← これを�
  * 結合律: h ∘ (g ∘ f) = (h ∘ g) ∘ f
  */
 export const associativityDemo = (x: number): [number, number] => {
-  const left = compose(compose(triple, increment), double);
-  const right = compose(triple, compose(increment, double));
-  return [left(x), right(x)];
-};
+  const left = compose(compose(triple, increment), double)
+  const right = compose(triple, compose(increment, double))
+  return [left(x), right(x)]
+}
 
 /**
  * 単位律: f ∘ id = f = id ∘ f
  */
 export const identityDemo = (x: number): [number, number, number] => {
-  const original = double(x);
-  const leftId = compose(double, id)(x);
-  const rightId = compose(id, double)(x);
-  return [original, leftId, rightId];
-};
+  const original = double(x)
+  const leftId = compose(double, id<number>)(x)
+  const rightId = compose(id<number>, double)(x)
+  return [original, leftId, rightId]
+}
 
 /**
  * メイン関数 (テスト実行用)
  */
-if (import.meta.main) {
-  console.log("=== Category Theory: Basic Category (Bugfix Challenge) ===\n");
+if ((import.meta as any).main) {
+  console.log('=== Category Theory: Basic Category (Bugfix Challenge) ===\n')
 
-  console.log("🐛 このコードには5つのバグがあります。修正してください！\n");
+  console.log('🐛 このコードには5つのバグがあります。修正してください！\n')
 
-  console.log("1. Identity morphism:");
-  console.log(id(42)); // 期待値: 42
-  console.log();
+  console.log('1. Identity morphism:')
+  console.log(id(42)) // 期待値: 42
+  console.log()
 
-  console.log("2. Composition (double then increment):");
-  console.log(doubleThenIncrement(3)); // 期待値: (3 * 2) + 1 = 7
-  console.log();
+  console.log('2. Composition (double then increment):')
+  console.log(doubleThenIncrement(3)) // 期待値: (3 * 2) + 1 = 7
+  console.log()
 
-  console.log("3. Associativity law (should be equal):");
-  console.log(associativityDemo(2)); // 期待値: [15, 15]
-  console.log();
+  console.log('3. Associativity law (should be equal):')
+  console.log(associativityDemo(2)) // 期待値: [15, 15]
+  console.log()
 
-  console.log("4. Identity law (all should be equal):");
-  console.log(identityDemo(5)); // 期待値: [10, 10, 10]
-  console.log();
+  console.log('4. Identity law (all should be equal):')
+  console.log(identityDemo(5)) // 期待値: [10, 10, 10]
+  console.log()
 
-  console.log("✅ すべてのテストがパスすれば修正完了です！");
+  console.log('✅ すべてのテストがパスすれば修正完了です！')
 }
 
 /*

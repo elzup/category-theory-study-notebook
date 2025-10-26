@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "@std/assert": "jsr:@std/assert",
+    "@std/testing/bdd": "jsr:@std/testing/bdd"
+  },
+  "compilerOptions": {
+    "lib": ["deno.ns", "deno.test"]
+  }
+}
