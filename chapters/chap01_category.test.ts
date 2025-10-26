@@ -31,10 +31,7 @@ import assert from 'node:assert'
  *
  * すべての型 A に対して、入力をそのまま返す関数。
  */
-export const id = <A>(x: A): A => {
-  // TODO: 実装
-  throw new Error('Not implemented')
-}
+export const id = <A>(x: A): A => x
 
 // ============================================
 
@@ -45,13 +42,9 @@ export const id = <A>(x: A): A => {
  * 新しい関数 g ∘ f: A → C を作る。
  */
 export const compose =
-  <A, B, C>( // TODO: 型パラメータを追加
-    g: (b: B) => C, // TODO: 戻り値の型を修正
-    f: (a: A) => B
-  ) =>
+  <A, B, C>(g: (b: B) => C, f: (a: A) => B) =>
   (a: A): C => {
-    // TODO: 実装
-    throw new Error('Not implemented')
+    return g(f(a))
   }
 
 // ============================================
@@ -65,8 +58,7 @@ export const compose =
 export const pipe =
   <A, B, C>(f: (a: A) => B, g: (b: B) => C) =>
   (a: A): C => {
-    // TODO: 実装
-    throw new Error('Not implemented')
+    return g(f(a))
   }
 
 // ============================================
@@ -126,7 +118,7 @@ test('pipe - increment then double', () => {
 
 test('単位律 - f ∘ id = f = id ∘ f', () => {
   const result1 = double(5)
-  const result2 = compose(double, id)(5)
+  const result2 = compose(double, id<number>)(5)
   const result3 = compose(id, double)(5)
 
   assert.strictEqual(result1, result2)
