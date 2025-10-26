@@ -37,8 +37,8 @@ export const none = <A>(): Option<A> => ({ tag: 'None' })
  * 値を Option に持ち上げる
  */
 export const pureOption = <A>(a: A): Option<A> => {
-  // TODO: 実装
-  throw new Error('Not implemented')
+  // ?
+  return some(a)
 }
 
 /**
@@ -49,8 +49,10 @@ export const pureOption = <A>(a: A): Option<A> => {
 export const apOption =
   <A, B>(ff: Option<(a: A) => B>) =>
   (fa: Option<A>): Option<B> => {
-    // TODO: 実装
-    throw new Error('Not implemented')
+    // ?
+    return fa.tag === 'Some' && ff.tag === 'Some'
+      ? some(ff.value(fa.value))
+      : none()
   }
 
 // ============================================
@@ -58,10 +60,7 @@ export const apOption =
 /**
  * pure (Array)
  */
-export const pureArray = <A>(a: A): A[] => {
-  // TODO: 実装
-  throw new Error('Not implemented')
-}
+export const pureArray = <A>(a: A): A[] => [a]
 
 /**
  * ap (Array)
@@ -71,8 +70,7 @@ export const pureArray = <A>(a: A): A[] => {
 export const apArray =
   <A, B>(ff: ((a: A) => B)[]) =>
   (fa: A[]): B[] => {
-    // TODO: 実装
-    throw new Error('Not implemented')
+    return ff.flatMap((f) => fa.map((a) => f(a)))
   }
 
 // ============================================
