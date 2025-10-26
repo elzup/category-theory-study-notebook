@@ -4,8 +4,8 @@
   "description": "圏論を TypeScript で学ぶノート",
   "type": "module",
   "scripts": {
-    "dev": "tsx chapters/${CHAPTER:-chap01_category}.ts",
-    "test": "tsx chapters/${CHAPTER:-chap01_category}.ts"
+    "test": "node --test --import tsx chapters/*.test.ts",
+    "test:chap01": "node --test --import tsx chapters/chap01_category.test.ts"
   },
   "keywords": [
     "category-theory",
